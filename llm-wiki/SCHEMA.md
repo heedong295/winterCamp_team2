@@ -89,7 +89,9 @@ When the wiki passes ~150 pages or `index.md` exceeds 300 lines, shard into `llm
 - Search is section-level hybrid by default: `uv run --script skills/llm-wiki/scripts/wiki_search.py "query" --wiki llm-wiki --json`.
 - Semantic backend: local FastEmbed + sqlite-vec (`BAAI/bge-small-en-v1.5`, 384 dimensions). No wiki or query text leaves the machine.
 - First semantic use downloads model artifacts to `~/.cache/llm-wiki/fastembed/`; set `FASTEMBED_CACHE_PATH` to override the model cache.
-- Semantic setup verified: not yet built
+- Semantic setup verified: 2027-01-01
+- In the cloud environment, prefix semantic commands with `HF_HUB_DISABLE_XET=1`. The model download needs `huggingface.co` and `us.aws.cdn.hf.co`; the default Xet transfer uses another host that is blocked. The model cache and `.wiki-cache/` are not in git, so a new container downloads and builds them again.
+- Queries written only in Korean return "Empty query" (the skill tokenizes `[a-z0-9]` only). Find Korean content through `llm-wiki/index.md`, and add English keywords to pages.
 - `llm-wiki/.wiki-cache/` holds regenerable retrieval artifacts: `search-index.json` (parse cache) and `embeddings.sqlite` (section metadata + sqlite-vec vectors). Safe to delete; never edit by hand; gitignored.
 - The vector index is content-hashed: only new or changed sections are re-embedded, deleted sections are removed, and model/schema changes rebuild it automatically.
 - Dependency-free lexical path: `python skills/llm-wiki/scripts/wiki_search.py "query" --wiki llm-wiki --no-embed` (direct Python bypasses PEP 723 dependency resolution). A missing or failed local backend also falls back to lexical search without failing the command.

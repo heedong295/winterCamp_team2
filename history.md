@@ -4,6 +4,12 @@
 
 ## 2027-01-01
 
+### llm-wiki 의미 검색 설치 완료
+
+- "AIProject" 클라우드 환경에 `huggingface.co`, `us.aws.cdn.hf.co` 접속 허용 (모델 다운로드용, 사용자 승인)
+- 클라우드에서 모델을 받는 방법과 한국어 검색 제한을 `llm-wiki/SCHEMA.md`에 기록
+- 테스트: 설치 스크립트 2회 실행 모두 `ready`, 임시 문서로 영어 의미 검색 확인
+
 ### llm-wiki 폴더 초기화
 
 - `llm-wiki` 스킬로 `llm-wiki/` 폴더 생성, 원본 자료는 `llm-wiki/raw/`에 보관
